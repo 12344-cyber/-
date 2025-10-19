@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام القطبي - تطبيق روحاني وفكري</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #8e44ad;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gold-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: var(--light-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: rgba(26, 42, 58, 0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold-color);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/><path d="M50,20 L60,40 L80,45 L65,60 L70,80 L50,70 L30,80 L35,60 L20,45 L40,40 Z" fill="%23f39c12" opacity="0.2"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--gold-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gold-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--gold-color);
+            margin: 0.5rem auto;
+        }
+        
+        .polar-system {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .system-explanation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .explanation-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .explanation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .explanation-card h3 {
+            color: var(--gold-color);
+            margin-bottom: 1rem;
+        }
+        
+        .duality-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .duality-pair {
+            display: flex;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .duality-pair:hover {
+            transform: scale(1.05);
+        }
+        
+        .number {
+            padding: 1rem 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .number-odd {
+            background-color: var(--primary-color);
+        }
+        
+        .number-even {
+            background-color: var(--accent-color);
+        }
+        
+        .arrow {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .spiritual-revelation {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .quran-verse {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 2rem 0;
+            text-align: center;
+            color: var(--gold-color);
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .contact-card h3 {
+            color: var(--gold-color);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .system-explanation {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">النظام القطبي</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#system">النظام القطبي</a></li>
+                <li><a href="#revelation">الفتح الروحاني</a></li>
+                <li><a href="#quran">الآية القرآنية</a></li>
+                <li><a href="#contact">التواصل</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>النظام القطبي - امتداد الروحانية والفكر الكوني</h1>
+        <p>مشروع ثقافي وفكري يعتمد على دراسة الجُمّل والأعداد لاكتشاف التوازن، الانسجام، والعدالة، مستوحى من الفلسفة القديمة والرقم 4 كمفتاح للتوازن الكوني.</p>
+        <a href="#system" class="cta-button">اكتشف النظام القطبي</a>
+    </section>
+
+    <section id="system">
+        <h2 class="section-title">النظام القطبي</h2>
+        <div class="polar-system">
+            <p>يعتمد النظام القطبي على الجُمّل الكبيرة وحساب قيم الحروف لتحديد التوازن بين الأسماء والأفعال. الرقم 4 يمثل تحقيق التوازن، الانسجام، والعدالة.</p>
+            
+            <div class="system-explanation">
+                <div class="explanation-card">
+                    <h3>النظام القطبي</h3>
+                    <p>الجُمّل والأسماء - الأعداد والمثلث التتراكتس</p>
+                </div>
+                <div class="explanation-card">
+                    <h3>فلسفة فيثاغورس</h3>
+                    <p>الأصل - التوازن - الهدف - الأسلوب</p>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin: 2rem 0 1rem; color: var(--gold-color);">الرسم التوضيحي للنظام القطبي</h3>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p>• ← 1 – الوحدة / النية الأولى</p>
+                <p>• • ← 2 – الزوجية / التفاعل المبدئي</p>
+                <p>• • • ← 3 – الحركة / ظهور النتائج الجزئية</p>
+                <p>• • • • ← 4 – التوازن / الانسجام والعدالة</p>
+            </div>
+            
+            <h3 style="text-align: center; margin: 2rem 0 1rem; color: var(--gold-color);">الثنائية والأضداد</h3>
+            <p style="text-align: center; margin-bottom: 1rem;">النظام القطبي يتضمن الازدواجية بين الأرقام كالتالي:</p>
+            
+            <div class="duality-container">
+                <div class="duality-pair">
+                    <div class="number number-odd">1</div>
+                    <div class="arrow">↔</div>
+                    <div class="number number-even">2</div>
+                </div>
+                <div class="duality-pair">
+                    <div class="number number-odd">3</div>
+                    <div class="arrow">↔</div>
+                    <div class="number number-even">4</div>
+                </div>
+                <div class="duality-pair">
+                    <div class="number number-odd">5</div>
+                    <div class="arrow">↔</div>
+                    <div class="number number-even">6</div>
+                </div>
+                <div class="duality-pair">
+                    <div class="number number-odd">7</div>
+                    <div class="arrow">↔</div>
+                    <div class="number number-even">8</div>
+                </div>
+                <div class="duality-pair">
+                    <div class="number number-odd">9</div>
+                    <div class="arrow">↔</div>
+                    <div class="number number-even">10</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem;">هذه الثنائية تمثل التوازن الكوني والانسجام بين العناصر المختلفة، وهي أساس فهم النظام القطبي في كل الأسماء والأفعال.</p>
+        </div>
+    </section>
+
+    <section id="revelation">
+        <h2 class="section-title">الفتح الروحاني</h2>
+        <div class="spiritual-revelation">
+            <p>لقد جاءني الفتح قبل أن أعرف عن فيثاغورس، وبهذا اكتشفت حقيقة التوازن في الرقم 4 بنفسي. وبعد البحث، وجدت أن فكر فيثاغورس القديم يلتقي مع هذا الكشف، لكن مشروعنا مستقل وأصلي بالكامل.</p>
+        </div>
+    </section>
+
+    <section id="quran">
+        <h2 class="section-title">الآية القرآنية</h2>
+        <div class="quran-verse">"ومن كل شيء خلقنا زوجين لعلكم تذكرون"</div>
+        <p style="text-align: center;">يربط النظام القطبي بهذه الآية الكريمة، إذ يُظهر أن كل شيء في الكون مبني على زوجية وتوازن وانسجام. الرقم 4 يمثل الاكتمال والعدالة بين العناصر، والأضداد والازدواجية (1↔2، 3↔4، ...) تعكس هذا المعنى الكوني.</p>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">التواصل</h2>
+        <p style="text-align: center;">لأي تعاون ثقافي أو عرض المشروع، يمكنكم التواصل معي عبر:</p>
+        
+        <div class="contact-info">
+            <div class="contact-card">
+                <h3>الهاتف</h3>
+                <p>+22243162663</p>
+                <p>+22226361821</p>
+            </div>
+            <div class="contact-card">
+                <h3>البريد الإلكتروني</h3>
+                <p>Ajeajmar66@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <h3>فيسبوك</h3>
+                <p>https://www.facebook.com/aje.ajmar.2025</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© أج آجمار – النظام القطبي 2025</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple animation for duality pairs
+        const dualityPairs = document.querySelectorAll('.duality-pair');
+        
+        dualityPairs.forEach(pair => {
+            pair.addEventListener('mouseenter', () => {
+                pair.style.transform = 'scale(1.05)';
+            });
+            
+            pair.addEventListener('mouseleave', () => {
+                pair.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add interactivity to explanation cards
+        const explanationCards = document.querySelectorAll('.explanation-card');
+        
+        explanationCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    card.style.transform = 'translateY(0)';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
